@@ -6,10 +6,12 @@ updated: 2026-12-19 KST · by: claude-code
 
 ## 현재 상태
 - 완료: CLAUDE.md v2, rules/legacy, skills(handoff·write·research), hooks(session-context·guard), install.sh [확인됨: claude -p 종단 테스트]
-- 대기: GitHub 저장소 생성 → push → 클라우드 환경 설정 스크립트를 clone+install 방식으로 교체
+- 완료: 공개 저장소 생성, 환경 설정 스크립트 교체(clone+install, 실패 시 내장 CLAUDE.md v2) [확인됨: 두 경로 로컬 테스트]
+- 차단: push 403 — Claude GitHub App이 이 저장소에 접근 권한 없음
 
 ## 다음 할 일
-- [ ] 저장소 push 후 환경 설정 스크립트 교체, 새 세션에서 설치·훅 동작 확인
+- [ ] App 권한 부여 후 `git push -u origin main`
+- [ ] 새 클라우드 세션에서 `ls -la ~/.claude` 로 링크 설치·훅 동작 확인
 
 ## 차단·열린 문제
 - 설정 스크립트는 비공개 저장소를 받을 수 없음 → 저장소는 공개여야 함(비밀값 없음)
