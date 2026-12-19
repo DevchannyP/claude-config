@@ -6,10 +6,12 @@ Claude Code 개인 작업 환경. 공통 엔진은 항상 로드되고, 전문 �
 |---|---|---|
 | `home/CLAUDE.md` | 항상 (~3.3KB) | 공통 원칙: 답변 형식, S/M/L 진행, 효율, 검증, 안전, 인계 |
 | `home/rules/legacy.md` | `*.java *.jsp *.xml *.xrw *.sql *.properties` 를 읽을 때만 | 레거시 문자열 참조·인코딩 규칙 |
+| `home/rules/game-os.md` | `os/v21/**` 를 읽을 때만 | ASTRA GAME OS 저장소: ChatGPT GitHub 커넥터 동작 → Claude Code(gh·git) 대응, 비강제 push CAS |
 | `home/skills/handoff` | 설명만 상시, 본문은 호출 시 | HANDOFF.md 표준 형식, 재개, ChatGPT·Notion 연속성 |
 | `home/skills/write` | 〃 | 집필·문서: 운영 문서 우선 → 개요 → 초안 → 검수 |
 | `home/skills/research` | 〃 | 1차 출처·확인 수준 중심 조사 |
 | `hooks/session-context.sh` | SessionStart (시작·재개·clear·압축 후) | HANDOFF.md 핵심 구간 + git 상태 주입, 이 저장소 백그라운드 pull |
+| `hooks/game.sh` | 훅·수동 | `brief`(HANDOFF.md 없는 ASTRA GAME OS 저장소의 상태 요약), `intake`(재개 입력 조립·검증), `godot`(4.3 캐시 설치) |
 | `hooks/guard.py` | Bash 실행 전 | 강제 push, reset --hard, clean -f, 루트/홈 rm -rf, DDL, WHERE 없는 UPDATE/DELETE → 사용자 확인 |
 
 ## 설치

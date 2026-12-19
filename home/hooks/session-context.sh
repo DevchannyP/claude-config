@@ -7,7 +7,11 @@ f="$root/HANDOFF.md"
 cfg="${ASTRA_CONFIG_DIR:-$HOME/.claude-config}"
 # 설정 저장소를 백그라운드로 최신화(다음 세션부터 반영). 네트워크 실패는 무시.
 [ -d "$cfg/.git" ] && (timeout 20 git -C "$cfg" pull -q --ff-only >/dev/null 2>&1 &) 
-[ -f "$f" ] || exit 0
+if [ ! -f "$f" ]; then  # HANDOFF.md 대신 자체 상태 원본을 쓰는 ASTRA GAME OS 저장소
+  g=$(bash "$(dirname "$0")/game.sh" brief 2>/dev/null | head -n 12)
+  [ -n "$g" ] && python3 -c 'import json,sys; print(json.dumps({"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":sys.argv[1]}}, ensure_ascii=False))' "$g"
+  exit 0
+fi
 body=$(awk '
   /^## /{ keep = ($0 ~ /목표|현재 상태|상태|다음|차단|열린|Goal|Status|Next|Block/) }
   /^# |^updated:/{ print; next }
